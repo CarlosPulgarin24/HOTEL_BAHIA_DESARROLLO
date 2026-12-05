@@ -1,0 +1,18 @@
+/* Estilos globales y colores del proyecto */
+:root {
+  --color-primario: #0c4a6e;
+  --color-borde: #e2e8f0;
+  --color-texto: #0f172a;
+  --color-texto-suave: #475569;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-texto);
+  background: #f8fafc;
+}

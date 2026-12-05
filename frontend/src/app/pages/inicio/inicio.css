@@ -1,0 +1,18 @@
+.hero {
+  max-width: 720px;
+  margin: 3rem auto;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e0f2fe, #f0fdfa);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  color: var(--color-primario);
+}
+
+p {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
