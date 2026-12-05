@@ -1,0 +1,15 @@
+<footer class="footer">
+  <span>© Hotel Bahía · Desarrollo de Software II</span>
+  <span class="versiones">
+    <span data-testid="version-web">Web v{{ web.version }} ({{ corto(web.commit) }})</span>
+    <span aria-hidden="true">·</span>
+    @let a = api();
+    @if (a.estado === 'ok') {
+      <span data-testid="version-api">API v{{ a.version }} ({{ corto(a.commit) }})</span>
+    } @else if (a.estado === 'error') {
+      <span data-testid="version-api" class="error">API no disponible</span>
+    } @else {
+      <span data-testid="version-api">API: consultando…</span>
+    }
+  </span>
+</footer>
