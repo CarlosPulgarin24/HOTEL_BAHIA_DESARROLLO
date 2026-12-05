@@ -1,0 +1,5 @@
+# Fin de línea LF en el repo (evita conflictos Windows/Linux y que fallen los parches)
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.jpg binary

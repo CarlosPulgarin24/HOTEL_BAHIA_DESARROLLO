@@ -1,0 +1,22 @@
+# Entorno local. Día 1: solo la base de datos.
+# (El Día 5 se agregan los servicios api y frontend.)
+# Uso:  docker compose up -d db
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hotel_bahia
+    ports:
+      - "5433:5432"   # 5433 para no chocar con un PostgreSQL instalado en Windows
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hotel_bahia"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

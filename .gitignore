@@ -1,0 +1,24 @@
+# Dependencias y compilados
+node_modules/
+dist/
+coverage/
+.angular/
+
+# Secretos (exponer uno cuesta -1,0 en la nota)
+.env
+.env.*
+!.env.example
+
+# Editor / SO / herramientas locales
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+.claude/
+
+# Artefactos de release generados en CI
+release/
+.agents/
+*.tsbuildinfo

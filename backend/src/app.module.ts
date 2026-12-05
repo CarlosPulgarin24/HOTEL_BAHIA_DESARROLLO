@@ -1,0 +1,22 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { LoggerModule } from 'nestjs-pino';
+import { typeOrmOptions } from './database/typeorm.config.js';
+import { HealthModule } from './health/health.module.js';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    LoggerModule.forRoot({
+      pinoHttp: {
+        level: process.env.LOG_LEVEL ?? 'info',
+        // No registrar cabeceras sensibles (tokens JWT)
+        redact: ['req.headers.authorization'],
+      },
+    }),
+    TypeOrmModule.forRootAsync({ useFactory: typeOrmOptions }),
+    HealthModule,
+  ],
+})
+export class AppModule {}
