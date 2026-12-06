@@ -1,0 +1,44 @@
+### RF-04 Inventario: probar con la extensión REST Client (clic en "Send Request")
+@api = http://localhost:3000
+
+### Listar tipos
+GET {{api}}/inventario/tipos
+
+### Crear tipo
+POST {{api}}/inventario/tipos
+Content-Type: application/json
+
+{
+  "nombre": "Familiar",
+  "descripcion": "Dos ambientes para familias",
+  "capacidad": 5,
+  "tarifaBase": 420000,
+  "amenidades": ["Wi-Fi", "TV", "Cocineta"]
+}
+
+### Actualizar tarifa del tipo 1
+PATCH {{api}}/inventario/tipos/1
+Content-Type: application/json
+
+{ "tarifaBase": 190000 }
+
+### Listar habitaciones (filtros opcionales: estado, tipoId)
+GET {{api}}/inventario/habitaciones?estado=DISPONIBLE
+
+### Crear habitación
+POST {{api}}/inventario/habitaciones
+Content-Type: application/json
+
+{ "numero": "401", "piso": 4, "tipoId": 2 }
+
+### Poner la habitación 1 en mantenimiento (ya no se puede reservar)
+PATCH {{api}}/inventario/habitaciones/1/estado
+Content-Type: application/json
+
+{ "estado": "EN_MANTENIMIENTO" }
+
+### Volver a disponible
+PATCH {{api}}/inventario/habitaciones/1/estado
+Content-Type: application/json
+
+{ "estado": "DISPONIBLE" }
