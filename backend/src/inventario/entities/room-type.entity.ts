@@ -1,4 +1,10 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  type Relation,
+} from 'typeorm';
 import { Room } from './room.entity.js';
 
 /**
@@ -39,5 +45,6 @@ export class RoomType {
   images: string[];
 
   @OneToMany(() => Room, (room) => room.roomType)
-  rooms: Room[];
+  // Relation<> evita el error de importación circular entre las dos entidades
+  rooms: Relation<Room>[];
 }

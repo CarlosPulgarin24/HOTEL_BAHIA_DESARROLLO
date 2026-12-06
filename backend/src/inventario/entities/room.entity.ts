@@ -4,6 +4,7 @@ import {
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
+  type Relation,
 } from 'typeorm';
 import { RoomType } from './room-type.entity.js';
 
@@ -37,5 +38,6 @@ export class Room {
 
   @ManyToOne(() => RoomType, (type) => type.rooms)
   @JoinColumn({ name: 'room_type_id' })
-  roomType: RoomType;
+  // Relation<> evita el error de importación circular entre las dos entidades
+  roomType: Relation<RoomType>;
 }
