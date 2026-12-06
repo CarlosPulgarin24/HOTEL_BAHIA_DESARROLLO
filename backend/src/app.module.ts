@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { LoggerModule } from 'nestjs-pino';
 import { typeOrmOptions } from './database/typeorm.config.js';
+import { CatalogoModule } from './catalogo/catalogo.module.js';
 import { HealthModule } from './health/health.module.js';
 
 @Module({
@@ -17,6 +18,7 @@ import { HealthModule } from './health/health.module.js';
     }),
     TypeOrmModule.forRootAsync({ useFactory: typeOrmOptions }),
     HealthModule,
+    CatalogoModule,
   ],
 })
 export class AppModule {}
