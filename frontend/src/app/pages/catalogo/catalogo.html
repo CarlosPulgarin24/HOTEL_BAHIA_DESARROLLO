@@ -1,0 +1,94 @@
+<section class="catalogo">
+  <h1>Habitaciones</h1>
+
+  <form class="filtros" [formGroup]="form" (ngSubmit)="buscar()" novalidate>
+    <label>
+      Llegada
+      <input type="date" formControlName="llegada" [min]="hoy" />
+    </label>
+    <label>
+      Salida
+      <input type="date" formControlName="salida" [min]="form.controls.llegada.value || hoy" />
+    </label>
+    <label>
+      Huéspedes
+      <input type="number" formControlName="huespedes" min="1" max="20" placeholder="Todos" />
+    </label>
+    <label>
+      Tipo
+      <select formControlName="tipoId">
+        <option [ngValue]="null">Todos</option>
+        @for (t of tipos(); track t.id) {
+          <option [ngValue]="t.id">{{ t.nombre }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Precio mínimo
+      <input type="number" formControlName="precioMin" min="0" step="10000" placeholder="$" />
+    </label>
+    <label>
+      Precio máximo
+      <input type="number" formControlName="precioMax" min="0" step="10000" placeholder="$" />
+    </label>
+    <div class="acciones">
+      <button type="submit" [disabled]="cargando()">Buscar</button>
+      <button type="button" class="secundario" (click)="limpiar()">Limpiar</button>
+    </div>
+  </form>
+
+  @if (errores().length > 0) {
+    <ul class="alerta" role="alert" data-testid="errores">
+      @for (e of errores(); track e) {
+        <li>{{ e }}</li>
+      }
+    </ul>
+  }
+
+  @if (cargando()) {
+    <p class="estado" data-testid="cargando">Buscando habitaciones…</p>
+  } @else if (sinResultados()) {
+    <p class="estado" data-testid="vacio">
+      No hay habitaciones que cumplan los filtros. Prueba con otras fechas o precios.
+    </p>
+  }
+
+  <div class="tarjetas">
+    @for (t of resultados(); track t.id) {
+      <article class="tarjeta" data-testid="tipo">
+        @if (t.imagenes[0]) {
+          <img
+            [src]="t.imagenes[0]"
+            [alt]="'Habitación ' + t.nombre"
+            width="600"
+            height="400"
+            loading="lazy"
+          />
+        }
+        <div class="cuerpo">
+          <h2>{{ t.nombre }}</h2>
+          <p class="descripcion">{{ t.descripcion }}</p>
+          <p class="datos">
+            Hasta {{ t.capacidad }} {{ t.capacidad === 1 ? 'huésped' : 'huéspedes' }} ·
+            {{ t.habitacionesDisponibles }}
+            {{
+              t.habitacionesDisponibles === 1 ? 'habitación disponible' : 'habitaciones disponibles'
+            }}
+          </p>
+          <ul class="amenidades">
+            @for (a of t.amenidades; track a) {
+              <li>{{ a }}</li>
+            }
+          </ul>
+          <p class="precio">
+            <strong data-testid="precio">{{ cop(t.tarifaBase) }}</strong> / noche
+          </p>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (conFechas() && resultados().length > 0) {
+    <p class="nota">Solo se muestran los tipos con habitaciones libres en las fechas elegidas.</p>
+  }
+</section>
