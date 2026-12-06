@@ -1,0 +1,15 @@
+### RF-01 · Catálogo de tipos de habitación
+# Se ejecuta con la extensión REST Client de VS Code (botón "Send Request").
+@api = http://localhost:3000
+
+### Todos los tipos
+GET {{api}}/catalogo/tipos
+
+### Para 2 huéspedes, máximo 300.000 por noche
+GET {{api}}/catalogo/tipos?huespedes=2&precioMax=300000
+
+### Con fechas (solo tipos con cupo)
+GET {{api}}/catalogo/tipos?llegada=2026-12-20&salida=2026-12-23&huespedes=3
+
+### Error 400: salida antes de la llegada
+GET {{api}}/catalogo/tipos?llegada=2026-12-23&salida=2026-12-20
