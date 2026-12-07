@@ -16,3 +16,13 @@ p {
   margin: 0;
   color: var(--color-texto-suave);
 }
+
+.boton {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  background: var(--color-primario);
+  color: #fff;
+  text-decoration: none;
+}
