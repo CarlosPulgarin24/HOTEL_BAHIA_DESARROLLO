@@ -1,0 +1,81 @@
+<div class="barra">
+  <p class="vacio">{{ tipos().length }} tipos de habitación</p>
+  @if (editando() === null) {
+    <button type="button" (click)="nuevo()">+ Nuevo tipo</button>
+  }
+</div>
+
+@if (aviso()) {
+  <p class="aviso" role="status">{{ aviso() }}</p>
+}
+@if (errores().length > 0) {
+  <ul class="alerta" role="alert" data-testid="errores">
+    @for (e of errores(); track e) {
+      <li>{{ e }}</li>
+    }
+  </ul>
+}
+
+@if (editando() !== null) {
+  <form class="formulario" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    <h2>{{ editando() ? 'Editar tipo' : 'Nuevo tipo' }}</h2>
+    <label>
+      Nombre
+      <input formControlName="nombre" maxlength="60" />
+    </label>
+    <label>
+      Capacidad (personas)
+      <input type="number" formControlName="capacidad" min="1" />
+    </label>
+    <label>
+      Tarifa base por noche (COP)
+      <input type="number" formControlName="tarifaBase" min="0" step="10000" />
+    </label>
+    <label class="ancho">
+      Descripción
+      <textarea formControlName="descripcion" rows="2"></textarea>
+    </label>
+    <label class="ancho">
+      Amenidades (separadas por coma)
+      <input formControlName="amenidades" placeholder="Wi-Fi, TV, Minibar" />
+    </label>
+    <label class="ancho">
+      Imágenes (una URL por línea)
+      <textarea formControlName="imagenes" rows="2"></textarea>
+    </label>
+    <div class="acciones">
+      <button type="submit" [disabled]="guardando()">Guardar</button>
+      <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Capacidad</th>
+      <th>Tarifa / noche</th>
+      <th>Amenidades</th>
+      <th><span class="vacio">Acciones</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (t of tipos(); track t.id) {
+      <tr data-testid="fila-tipo">
+        <td>{{ t.nombre }}</td>
+        <td>{{ t.capacidad }}</td>
+        <td>{{ cop(t.tarifaBase) }}</td>
+        <td>{{ t.amenidades.join(', ') }}</td>
+        <td class="botones">
+          <button type="button" class="secundario" (click)="editar(t)">Editar</button>
+          <button type="button" class="peligro" (click)="eliminar(t)">Eliminar</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="5" class="vacio">No hay tipos registrados.</td>
+      </tr>
+    }
+  </tbody>
+</table>
