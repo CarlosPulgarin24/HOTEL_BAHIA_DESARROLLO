@@ -1,7 +1,9 @@
 import { Controller, Get, Query } from '@nestjs/common';
+import { Publico } from '../auth/decorators.js';
 import { CatalogoService, type TipoCatalogo } from './catalogo.service.js';
 import { ConsultarCatalogoDto } from './dto/consultar-catalogo.dto.js';
 
+@Publico()
 @Controller('catalogo')
 export class CatalogoController {
   constructor(private readonly catalogo: CatalogoService) {}

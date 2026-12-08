@@ -1,0 +1,39 @@
+<section class="login">
+  <h1>{{ modoRegistro() ? 'Crear cuenta' : 'Iniciar sesión' }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    @if (modoRegistro()) {
+      <label>
+        Nombre completo
+        <input type="text" formControlName="nombre" autocomplete="name" />
+      </label>
+    }
+    <label>
+      Email
+      <input type="email" formControlName="email" autocomplete="email" />
+    </label>
+    <label>
+      Contraseña
+      <input
+        type="password"
+        formControlName="password"
+        [attr.autocomplete]="modoRegistro() ? 'new-password' : 'current-password'"
+      />
+    </label>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando()">
+      {{ modoRegistro() ? 'Registrarme' : 'Ingresar' }}
+    </button>
+  </form>
+
+  <p class="cambio">
+    {{ modoRegistro() ? '¿Ya tienes cuenta?' : '¿Eres huésped nuevo?' }}
+    <button type="button" class="enlace" (click)="cambiarModo()">
+      {{ modoRegistro() ? 'Inicia sesión' : 'Crea tu cuenta' }}
+    </button>
+  </p>
+</section>

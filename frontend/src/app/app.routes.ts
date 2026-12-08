@@ -11,5 +11,10 @@ export const routes: Routes = [
     title: 'Habitaciones · Hotel Bahía',
     loadComponent: () => import('./pages/catalogo/catalogo').then((m) => m.Catalogo),
   },
+  {
+    path: 'login',
+    title: 'Ingresar · Hotel Bahía',
+    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+  },
   { path: '**', redirectTo: '' },
 ];

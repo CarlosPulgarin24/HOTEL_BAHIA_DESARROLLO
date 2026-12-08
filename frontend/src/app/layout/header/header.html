@@ -8,5 +8,11 @@
       >Inicio</a
     >
     <a routerLink="/catalogo" routerLinkActive="activo">Habitaciones</a>
+    @if (auth.usuario(); as u) {
+      <span class="usuario" title="{{ u.email }}">👤 {{ u.nombre }}</span>
+      <button type="button" class="salir" (click)="salir()">Salir</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="activo">Ingresar</a>
+    }
   </nav>
 </header>

@@ -34,3 +34,27 @@ nav a:hover,
 nav a.activo {
   background: rgb(255 255 255 / 18%);
 }
+
+nav {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.usuario {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.salir {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 50%);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.salir:hover {
+  background: rgb(255 255 255 / 18%);
+}

@@ -18,11 +18,13 @@ import {
 } from './dto/habitacion.dto.js';
 import { ActualizarTipoDto, CrearTipoDto } from './dto/tipo.dto.js';
 import { InventarioService } from './inventario.service.js';
+import { Roles } from '../auth/decorators.js';
 
 /**
  * RF-04 Inventario de habitaciones.
- * (El Día 4, con RF-08, se restringe al rol Administrador.)
+ * Solo Administrador; la recepción puede consultar habitaciones y cambiar su estado.
  */
+@Roles('ADMINISTRADOR')
 @Controller('inventario')
 export class InventarioController {
   constructor(private readonly inventario: InventarioService) {}
@@ -55,11 +57,13 @@ export class InventarioController {
   }
 
   // ----- Habitaciones -----
+  @Roles('ADMINISTRADOR', 'RECEPCIONISTA')
   @Get('habitaciones')
   listarHabitaciones(@Query() filtros: FiltroHabitacionesDto) {
     return this.inventario.listarHabitaciones(filtros);
   }
 
+  @Roles('ADMINISTRADOR', 'RECEPCIONISTA')
   @Get('habitaciones/:id')
   obtenerHabitacion(@Param('id', ParseIntPipe) id: number) {
     return this.inventario.obtenerHabitacion(id);
@@ -78,6 +82,7 @@ export class InventarioController {
     return this.inventario.actualizarHabitacion(id, dto);
   }
 
+  @Roles('ADMINISTRADOR', 'RECEPCIONISTA')
   @Patch('habitaciones/:id/estado')
   cambiarEstado(@Param('id', ParseIntPipe) id: number, @Body() dto: CambiarEstadoDto) {
     return this.inventario.cambiarEstado(id, dto.estado);
