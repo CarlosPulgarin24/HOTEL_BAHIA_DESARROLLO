@@ -1,0 +1,121 @@
+<div class="barra">
+  <form class="filtros" [formGroup]="filtros" (change)="cargar()">
+    <label>
+      Estado
+      <select formControlName="estado">
+        <option [ngValue]="null">Todos</option>
+        @for (e of estados; track e) {
+          <option [ngValue]="e">{{ nombreEstado[e] }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Tipo
+      <select formControlName="tipoId">
+        <option [ngValue]="null">Todos</option>
+        @for (t of tipos(); track t.id) {
+          <option [ngValue]="t.id">{{ t.nombre }}</option>
+        }
+      </select>
+    </label>
+  </form>
+  @if (editando() === null) {
+    <button type="button" (click)="nuevo()">+ Nueva habitación</button>
+  }
+</div>
+
+<p class="vacio" data-testid="resumen">
+  @for (r of resumen(); track r.estado; let ultimo = $last) {
+    {{ nombreEstado[r.estado] }}: <strong>{{ r.total }}</strong>{{ ultimo ? '' : ' · ' }}
+  }
+</p>
+
+@if (aviso()) {
+  <p class="aviso" role="status">{{ aviso() }}</p>
+}
+@if (errores().length > 0) {
+  <ul class="alerta" role="alert" data-testid="errores">
+    @for (e of errores(); track e) {
+      <li>{{ e }}</li>
+    }
+  </ul>
+}
+
+@if (editando() !== null) {
+  <form class="formulario" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    <h2>{{ editando() ? 'Editar habitación' : 'Nueva habitación' }}</h2>
+    <label>
+      Número
+      <input formControlName="numero" maxlength="10" />
+    </label>
+    <label>
+      Piso
+      <input type="number" formControlName="piso" min="0" />
+    </label>
+    <label>
+      Tipo
+      <select formControlName="tipoId">
+        <option [ngValue]="null" disabled>Elige un tipo</option>
+        @for (t of tipos(); track t.id) {
+          <option [ngValue]="t.id">{{ t.nombre }}</option>
+        }
+      </select>
+    </label>
+    @if (!editando()) {
+      <label>
+        Estado inicial
+        <select formControlName="estado">
+          @for (e of estados; track e) {
+            <option [ngValue]="e">{{ nombreEstado[e] }}</option>
+          }
+        </select>
+      </label>
+    }
+    <div class="acciones">
+      <button type="submit">Guardar</button>
+      <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th>Número</th>
+      <th>Piso</th>
+      <th>Tipo</th>
+      <th>Estado</th>
+      <th><span class="vacio">Acciones</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (h of habitaciones(); track h.id) {
+      <tr data-testid="fila-habitacion">
+        <td>{{ h.numero }}</td>
+        <td>{{ h.piso }}</td>
+        <td>{{ h.tipoNombre }}</td>
+        <td>
+          <select
+            [attr.aria-label]="'Estado de la habitación ' + h.numero"
+            [value]="h.estado"
+            (change)="cambiarEstado(h, $event)"
+          >
+            @for (e of estados; track e) {
+              <option [value]="e" [selected]="e === h.estado">{{ nombreEstado[e] }}</option>
+            }
+          </select>
+        </td>
+        <td class="botones">
+          <button type="button" class="secundario" (click)="editar(h)">Editar</button>
+          <button type="button" class="peligro" (click)="eliminar(h)">Eliminar</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="5" class="vacio">
+          {{ cargando() ? 'Cargando…' : 'No hay habitaciones con estos filtros.' }}
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

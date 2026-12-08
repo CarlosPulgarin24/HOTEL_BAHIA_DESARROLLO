@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { soloRoles } from './core/auth.guard';
 
 export const routes: Routes = [
   {
@@ -15,6 +16,12 @@ export const routes: Routes = [
     path: 'login',
     title: 'Ingresar · Hotel Bahía',
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+  },
+  {
+    path: 'admin/inventario',
+    title: 'Inventario · Hotel Bahía',
+    canActivate: [soloRoles('ADMINISTRADOR')],
+    loadComponent: () => import('./pages/admin-inventario/inventario').then((m) => m.Inventario),
   },
   { path: '**', redirectTo: '' },
 ];

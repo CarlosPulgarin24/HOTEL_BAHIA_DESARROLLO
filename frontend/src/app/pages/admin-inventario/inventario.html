@@ -1,0 +1,38 @@
+<section class="inventario">
+  <h1>Inventario</h1>
+
+  <div class="pestanas" role="tablist">
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="pestana() === 'habitaciones'"
+      [class.activa]="pestana() === 'habitaciones'"
+      (click)="pestana.set('habitaciones')"
+    >
+      Habitaciones
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="pestana() === 'tipos'"
+      [class.activa]="pestana() === 'tipos'"
+      (click)="pestana.set('tipos')"
+    >
+      Tipos de habitación
+    </button>
+  </div>
+
+  @if (errores().length > 0) {
+    <ul class="alerta" role="alert">
+      @for (e of errores(); track e) {
+        <li>{{ e }}</li>
+      }
+    </ul>
+  }
+
+  @if (pestana() === 'habitaciones') {
+    <app-habitaciones-admin [tipos]="tipos()" />
+  } @else {
+    <app-tipos-admin [tipos]="tipos()" (cambiaron)="cargarTipos()" />
+  }
+</section>

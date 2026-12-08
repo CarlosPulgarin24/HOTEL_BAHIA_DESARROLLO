@@ -42,4 +42,15 @@ describe('Header', () => {
     fixture.detectChanges();
     expect(logout).toHaveBeenCalled();
   });
+
+  it('muestra el enlace a Inventario solo al administrador', async () => {
+    usuario.set({ id: 1, email: 'r@h.com', nombre: 'Rosa', rol: 'RECEPCIONISTA' });
+    let { html } = await crear();
+    expect(html.querySelector('a[href="/admin/inventario"]')).toBeNull();
+
+    TestBed.resetTestingModule();
+    usuario.set({ id: 2, email: 'a@h.com', nombre: 'Admin', rol: 'ADMINISTRADOR' });
+    ({ html } = await crear());
+    expect(html.querySelector('a[href="/admin/inventario"]')?.textContent).toContain('Inventario');
+  });
 });
