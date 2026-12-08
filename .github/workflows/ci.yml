@@ -82,6 +82,9 @@ jobs:
       # Credenciales de una base desechable del CI, no son secretos reales
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/hotel_bahia
       JWT_SECRET: secreto-solo-para-ci
+      SEED_ADMIN_PASSWORD: admin-solo-ci
+      SEED_RECEPCION_PASSWORD: recepcion-solo-ci
+      SEED_HUESPED_PASSWORD: huesped-solo-ci
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

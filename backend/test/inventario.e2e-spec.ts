@@ -12,7 +12,18 @@ describe('Inventario (e2e)', () => {
   let app: INestApplication<App>;
   let tipoId: number;
   let habId: number;
-  const http = () => request(app.getHttpServer());
+  let token = '';
+  /** Peticiones con el token del administrador (RF-08: el inventario es solo para Administrador). */
+  const http = () => {
+    const r = request(app.getHttpServer());
+    const bearer = `Bearer ${token}`;
+    return {
+      get: (url: string) => r.get(url).set('Authorization', bearer),
+      post: (url: string) => r.post(url).set('Authorization', bearer),
+      patch: (url: string) => r.patch(url).set('Authorization', bearer),
+      delete: (url: string) => r.delete(url).set('Authorization', bearer),
+    };
+  };
   const sufijo = Date.now().toString().slice(-6);
 
   beforeAll(async () => {
@@ -22,6 +33,10 @@ describe('Inventario (e2e)', () => {
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
     await app.init();
+    const res = await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({ email: 'admin@hotelbahia.com', password: process.env.SEED_ADMIN_PASSWORD });
+    token = res.body.accessToken;
   });
 
   afterAll(async () => {

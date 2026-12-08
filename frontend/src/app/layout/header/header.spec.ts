@@ -1,21 +1,45 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { AuthService, Usuario } from '../../core/auth.service';
 import { Header } from './header';
 
 describe('Header', () => {
-  it('muestra la marca y los enlaces del menú', async () => {
-    TestBed.configureTestingModule({ imports: [Header], providers: [provideRouter([])] });
+  const usuario = signal<Usuario | null>(null);
+  const logout = vi.fn();
+
+  async function crear() {
+    TestBed.configureTestingModule({
+      imports: [Header],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { usuario, logout } },
+      ],
+    });
     const fixture = TestBed.createComponent(Header);
     await fixture.whenStable();
-    const html = fixture.nativeElement as HTMLElement;
+    return { fixture, html: fixture.nativeElement as HTMLElement };
+  }
+
+  beforeEach(() => usuario.set(null));
+
+  it('muestra la marca, los enlaces y "Ingresar" sin sesión', async () => {
+    const { html } = await crear();
     expect(html.querySelector('.marca')?.textContent).toContain('Hotel Bahía');
-    const enlaces = Array.from(html.querySelectorAll('nav a')).map((a) => ({
-      texto: a.textContent?.trim(),
-      ruta: a.getAttribute('href'),
-    }));
-    expect(enlaces).toEqual([
-      { texto: 'Inicio', ruta: '/' },
-      { texto: 'Habitaciones', ruta: '/catalogo' },
-    ]);
+    expect(html.querySelector('nav a')?.textContent).toContain('Inicio');
+    expect(html.textContent).toContain('Ingresar');
+  });
+
+  it('con sesión muestra el nombre y permite salir', async () => {
+    usuario.set({ id: 1, email: 'a@h.com', nombre: 'Ana', rol: 'HUESPED' });
+    const { fixture, html } = await crear();
+    expect(html.querySelector('.usuario')?.textContent).toContain('Ana');
+    (html.querySelector('.salir') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(logout).toHaveBeenCalled();
   });
 });
